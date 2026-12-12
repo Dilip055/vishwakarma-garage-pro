@@ -1,0 +1,33 @@
+:root {
+  --garage-ink: #171717;
+  --garage-paper: #f8f7f5;
+  --garage-sand: #e2c5a6;
+  --garage-taupe: #9a7656;
+  --garage-white: #fff;
+  --garage-border: #dedbd7;
+  --garage-border-light: #e6e2de;
+  --garage-text-secondary: #343230;
+  --garage-accent: #997452;
+  --garage-accent-line: #a17b5b;
+  --garage-accent-hover: #8c694c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color-scheme: light;
+  background: var(--garage-paper);
+  color: var(--garage-ink);
+  font-family: Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}

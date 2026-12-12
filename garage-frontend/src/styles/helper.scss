@@ -1,0 +1,37 @@
+.site-container {
+  width: min(100% - 3rem, 80rem);
+  margin-inline: auto;
+}
+
+.u-flex {
+  display: flex;
+}
+
+.u-items-center {
+  align-items: center;
+}
+
+.u-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.u-gap-small {
+  gap: 0.75rem;
+}
+
+.u-dark-surface {
+  background: var(--garage-ink);
+  color: var(--garage-paper);
+}
+
+.u-text-center {
+  text-align: center;
+}
+
+@media (max-width: 37.5rem) {
+  .site-container {
+    width: min(100% - 2rem, 80rem);
+  }
+}

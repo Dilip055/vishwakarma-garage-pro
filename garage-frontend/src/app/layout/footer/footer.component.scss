@@ -1,0 +1,10 @@
+.site-footer {
+  padding-block: 1.5rem;
+  background: #171717;
+  color: #d9d4cf;
+  font-size: 0.6875rem;
+}
+
+@media (max-width: 37.5rem) {
+  .footer-content { align-items: flex-start; flex-direction: column; gap: 0.625rem; }
+}
