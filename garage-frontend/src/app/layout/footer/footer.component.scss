@@ -5,6 +5,24 @@
   font-size: 0.6875rem;
 }
 
+.site-footer a {
+  color: var(--garage-footer-link);
+  font-family: var(--garage-light-font);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.site-footer a:hover {
+  color: var(--garage-white);
+}
+
 @media (max-width: 37.5rem) {
-  .footer-content { align-items: flex-start; flex-direction: column; gap: 0.625rem; }
+  .footer-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
 }
