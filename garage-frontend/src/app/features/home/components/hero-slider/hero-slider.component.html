@@ -1,4 +1,9 @@
-<swiper-container #heroSwiper init="false" class="hero-swiper" aria-label="Featured motorcycles">
+<swiper-container
+  #heroSwiper
+  init="false"
+  class="hero-swiper"
+  aria-label="Featured motorcycles"
+>
   @for (slide of slides; track slide.id; let first = $first) {
     <swiper-slide>
       <img
@@ -8,13 +13,28 @@
         [attr.loading]="first ? 'eager' : 'lazy'"
         [attr.fetchpriority]="first ? 'high' : 'auto'"
       />
+
       <div class="slide-shade"></div>
+
       <div class="site-container slide-layout">
         <div class="slide-content">
-          <p class="slide-kicker">VISHWAKARMA AUTO GARAGE · SINCE. 1975</p>
+          <p class="slide-kicker">
+            VISHWAKARMA AUTO GARAGE <span>·</span> SINCE 1975
+          </p>
+
           <h1 class="marquee-title">{{ slide.title }}</h1>
-          <p class="slide-description">{{ slide.description }}</p>
-          <a matButton="filled" routerLink="/services" class="slide-cta">Explore services</a>
+
+          <p class="slide-description">
+            {{ slide.description }}
+          </p>
+
+          <a
+            matButton="filled"
+            routerLink="/services"
+            class="slide-cta"
+          >
+            Explore Services
+          </a>
         </div>
       </div>
     </swiper-slide>

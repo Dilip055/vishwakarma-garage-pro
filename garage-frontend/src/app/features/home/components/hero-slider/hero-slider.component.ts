@@ -65,21 +65,42 @@ export class HeroSliderComponent implements AfterViewInit {
   ];
 
   ngAfterViewInit(): void {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const swiper = this.heroSwiper.nativeElement as SwiperElement & Record<string, unknown>;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const swiper = this.heroSwiper.nativeElement;
 
     Object.assign(swiper, {
       slidesPerView: 1,
       loop: true,
+
       effect: 'fade',
-      fadeEffect: { crossFade: true },
-      speed: 700,
-      keyboard: { enabled: true },
-      pagination: { clickable: true },
-      a11y: { enabled: true },
-      ...(prefersReducedMotion
-        ? {}
-        : { autoplay: { delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true } }),
+      fadeEffect: {
+        crossFade: true,
+      },
+
+      speed: prefersReducedMotion ? 0 : 1000,
+
+      keyboard: {
+        enabled: true,
+      },
+
+      pagination: {
+        clickable: true,
+      },
+
+      a11y: {
+        enabled: true,
+      },
+
+      ...(!prefersReducedMotion && {
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+      }),
     });
 
     swiper.initialize();

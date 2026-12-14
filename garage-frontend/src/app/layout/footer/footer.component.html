@@ -1,6 +1,77 @@
 <footer class="site-footer">
-  <div class="site-container u-flex-between footer-content">
-    <a routerLink="/">Vishwakarma Garage Pro</a>
-    <span>Two wheels. A little more peace of mind.</span>
+  <div class="footer-panel">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a routerLink="/" class="footer-logo" aria-label="Vishwakarma Garage Pro home">
+          <img [src]="images.FOOTER_LOGO" alt="Vishwakarma Garage Pro" />
+        </a>
+        <h2>Complete bike care &amp; precision maintenance.</h2>
+        <p>Trusted multi-brand motorcycle workshop providing expert servicing, repairs, and customization.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Quick links">
+        <h2>Quick Links</h2>
+        <a routerLink="/">Home</a>
+        <a routerLink="/about">About Us</a>
+        <a routerLink="/team">Our Team</a>
+        <a routerLink="/gallery">Gallery</a>
+        <a routerLink="/testimonials">Testimonials</a>
+        <a routerLink="/book-service">Book Appointment</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Our services">
+        <h2>Our Services</h2>
+        <a routerLink="/services">Periodic Servicing</a>
+        <a routerLink="/services">Engine Diagnostics &amp; Repair</a>
+        <a routerLink="/services">Performance Tuning</a>
+        <a routerLink="/services">Brake &amp; Suspension Care</a>
+        <a routerLink="/services">Electrical &amp; Battery Care</a>
+        <a routerLink="/services">Custom Modification</a>
+      </nav>
+
+      <div class="footer-contact">
+        <h2>Contact Us</h2>
+        <a routerLink="/contact"><mat-icon>location_on</mat-icon><span>Garage Address</span></a>
+        <a routerLink="/contact"><mat-icon>call</mat-icon><span>Phone Number</span></a>
+        <a routerLink="/contact"><mat-icon>mail</mat-icon><span>Email Address</span></a>
+        <a routerLink="/contact"><mat-icon>schedule</mat-icon><span>Working Hours</span></a>
+      </div>
+
+      <div class="footer-community">
+        <section class="social-section" aria-labelledby="follow-title">
+          <h2 id="follow-title">Follow Us</h2>
+          <p>Join our rider community on social media.</p>
+          <div class="social-icons" aria-label="Social media links">
+            <span aria-label="Facebook">f</span>
+            <span aria-label="Instagram">◎</span>
+            <span aria-label="YouTube">▶</span>
+            <span aria-label="X">𝕏</span>
+            <span aria-label="LinkedIn">in</span>
+          </div>
+        </section>
+
+        <section class="newsletter" aria-labelledby="newsletter-title">
+          <h2 id="newsletter-title">Newsletter</h2>
+          <p>Subscribe for tips &amp; offers</p>
+          <form class="newsletter-form" (submit)="onNewsletterSubmit($event)">
+            <label class="visually-hidden" for="footer-email">Email address</label>
+            <input id="footer-email" type="email" placeholder="Your email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+          @if (newsletterMessage) {
+            <p class="newsletter-message" role="status">{{ newsletterMessage }}</p>
+          }
+        </section>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {{ year }} Vishwakarma Garage Pro. All rights reserved.</span>
+      <nav aria-label="Legal links">
+        <a routerLink="/privacy-policy">Privacy Policy</a>
+        <a routerLink="/terms">Terms of Service</a>
+        <a routerLink="/sitemap">Sitemap</a>
+      </nav>
+    </div>
   </div>
 </footer>

@@ -1,5 +1,8 @@
 export const IMAGE_REGISTRY = {
-  FAVICON: '/favicon.ico',
+  MAIN_LOGO: '/images/main-logo.png',
+  FOOTER_LOGO: '/images/footer-logo.png',
+  BADGE_LOGO: '/images/badge-logo.png',
+  FAVICON: '/images/favicon.png',
   HERO_SLIDER_1: '/images/hero-slider-1.avif',
   HERO_SLIDER_2: '/images/hero-slider-2.avif',
   HERO_SLIDER_3: '/images/hero-slider-3.avif',

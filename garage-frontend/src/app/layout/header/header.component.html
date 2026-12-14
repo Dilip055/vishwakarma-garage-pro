@@ -1,60 +1,61 @@
-<div class="u-dark-surface">
+<div class="announcement-band u-dark-surface">
   <div class="site-container u-flex-between u-items-center u-gap-small announcement-content">
-    <span># 1 Multibrand Car Workshop of Losangle City</span>
-    <span><img class="image-small" [src]="images.BIKE_RIDE" alt="" aria-hidden="true" /> Ride easy. We'll take care of the rest.</span>
+    <span class="announcement-rank">
+      <span class="rank-label">#1</span>
+      <span>Multibrand Car Workshop of Losangle City</span>
+    </span>
+    <span class="announcement-promise">
+      <img class="image-small" [src]="images.BIKE_RIDE" alt="" aria-hidden="true" />
+      <span>Ride easy. We'll take care of the rest.</span>
+    </span>
   </div>
 </div>
 
-<!-- Top information bar -->
-<div class="top-bar">
-  <div class="top-left">
-    <span><mat-icon>call</mat-icon> +91 99999 99999</span>
-    <span><mat-icon>mail</mat-icon> hello@vishwakarmagarage.com</span>
-  </div>
-  <div class="top-promo">
-    <mat-icon>two_wheeler</mat-icon>
-    <strong>Free pickup &amp; drop</strong>
-    <span>on selected services</span>
-  </div>
-  <div class="top-right">
-    <span>EN <mat-icon>keyboard_arrow_down</mat-icon></span>
-    <span>INR <mat-icon>keyboard_arrow_down</mat-icon></span>
-  </div>
-</div>
-
-<header class="main-header">
+<header class="site-container main-header" [class.menu-open]="isMenuOpen" (keydown.escape)="closeMenu()">
   <a routerLink="/" class="brand">
-    <span class="brand-icon"><mat-icon>two_wheeler</mat-icon></span>
-    <span class="brand-name">VISHWAKARMA<small>GARAGE PRO</small></span>
+    <img class="brand-logo" [src]="images.MAIN_LOGO" alt="Vishwakarma Garage Pro" />
   </a>
 
-  @if (mode === 'public') {
-    <nav class="nav-links">
-      <a routerLink="/">Home</a>
-      <a routerLink="/services">Services</a>
-      <a routerLink="/about">About Us</a>
-      <a routerLink="/contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a routerLink="/login" class="login-link"><mat-icon>person</mat-icon>Sign in</a>
-      <a routerLink="/book-service" class="book-button"
-        >Book Service<mat-icon>arrow_forward</mat-icon></a
-      >
-    </div>
-  }
+  <div id="header-navigation" class="navigation">
+    @if (mode === 'public') {
+      <nav class="nav-links" (click)="closeMenu()">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a routerLink="/services" routerLinkActive="active">Services</a>
+        <a routerLink="/about" routerLinkActive="active">About Us</a>
+        <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      </nav>
+      <div class="nav-actions" (click)="closeMenu()">
+        <a routerLink="/login" class="login-link"><mat-icon>person</mat-icon>Sign in</a>
+        <a routerLink="/book-service" class="book-button"
+          >Book Service<mat-icon>arrow_forward</mat-icon></a
+        >
+      </div>
+    }
 
-  @if (mode === 'admin') {
-    <nav class="nav-links">
-      <a routerLink="/admin/dashboard">Dashboard</a>
-      <a routerLink="/admin/bookings">Bookings</a>
-      <a routerLink="/admin/customers">Customers</a>
-      <a routerLink="/admin/bikes">Bikes</a>
-      <a routerLink="/admin/services">Services</a>
-    </nav>
-    <div class="nav-actions">
-      <a routerLink="/admin/profile" class="login-link"><mat-icon>account_circle</mat-icon>Admin</a>
-    </div>
-  }
+    @if (mode === 'admin') {
+      <nav class="nav-links" (click)="closeMenu()">
+        <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/admin/bookings" routerLinkActive="active">Bookings</a>
+        <a routerLink="/admin/customers" routerLinkActive="active">Customers</a>
+        <a routerLink="/admin/bikes" routerLinkActive="active">Bikes</a>
+        <a routerLink="/admin/services" routerLinkActive="active">Services</a>
+      </nav>
+      <div class="nav-actions" (click)="closeMenu()">
+        <a routerLink="/admin/profile" class="login-link"
+          ><mat-icon>account_circle</mat-icon>Admin</a
+        >
+      </div>
+    }
+  </div>
 
-  <button class="mobile-menu" aria-label="Open menu"><mat-icon>menu</mat-icon></button>
+  <button
+    class="mobile-menu"
+    type="button"
+    aria-controls="header-navigation"
+    [attr.aria-expanded]="isMenuOpen"
+    [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
+    (click)="toggleMenu()"
+  >
+    <mat-icon>{{ isMenuOpen ? 'close' : 'menu' }}</mat-icon>
+  </button>
 </header>
