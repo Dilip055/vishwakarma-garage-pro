@@ -47,10 +47,11 @@ swiper-slide {
 
 .slide-content {
   max-width: 46rem;
-  padding-block: 4rem;
+  padding-block: clamp(1.5rem, 5vh, 3rem);
 }
 
 .slide-kicker {
+  margin: 0;
   color: var(--garage-sand);
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
@@ -58,25 +59,25 @@ swiper-slide {
 
 .marquee-title {
   max-width: 44rem;
-  margin: 1.25rem 0 0.3125rem;
-  padding-bottom: 0.5rem;
+  margin: 1rem 0 0.5rem;
   color: var(--garage-white);
   font-family: var(--garage-display-font);
-  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-size: clamp(3.25rem, 7.5vw, 6.75rem);
   font-weight: 500;
-  line-height: 0.95;
+  line-height: 0.9;
   text-transform: uppercase;
 }
 
 .slide-description {
   max-width: 32rem;
+  margin: 0.75rem 0 0;
   color: rgb(255 255 255 / 86%);
   font-size: 1rem;
   line-height: 1.7;
 }
 
 .slide-cta {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   background: var(--garage-ink);
   color: var(--garage-white);
   font-family: var(--garage-display-font);
@@ -111,15 +112,29 @@ swiper-container::part(pagination) {
   }
 
   .slide-content {
-    padding-block: 3rem;
+    padding-block: 1.5rem;
   }
 
   .marquee-title {
-    font-size: clamp(3.25rem, 15vw, 5rem);
+    font-size: clamp(3rem, 12vw, 4.5rem);
   }
 
   swiper-container::part(button-prev),
   swiper-container::part(button-next) {
     display: none;
+  }
+}
+
+@media (max-height: 42rem) {
+  .slide-content {
+    padding-block: 1.25rem;
+  }
+
+  .marquee-title {
+    font-size: clamp(3rem, 6.5vw, 5.75rem);
+  }
+
+  .slide-cta {
+    margin-top: 0.75rem;
   }
 }
