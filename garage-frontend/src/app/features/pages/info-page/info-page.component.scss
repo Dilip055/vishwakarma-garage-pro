@@ -1,0 +1,60 @@
+.info-page {
+  display: grid;
+  min-height: 50vh;
+  place-items: center;
+  padding: 3rem 1.25rem;
+}
+
+.info-card {
+  width: min(100%, 48rem);
+  padding: clamp(2rem, 6vw, 4rem);
+  border: 1px solid var(--garage-border);
+  background: var(--garage-white);
+  box-shadow: 0 1rem 3rem rgb(23 23 23 / 8%);
+}
+
+.eyebrow {
+  color: var(--garage-taupe);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.75rem 0;
+  font-family: var(--garage-display-font);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.info-card p {
+  max-width: 38rem;
+  color: var(--garage-text-secondary);
+  line-height: 1.7;
+}
+
+.info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.info-actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 1rem;
+  text-decoration: none;
+}
+
+.primary-link {
+  background: var(--garage-taupe);
+  color: var(--garage-white);
+}
+
+.secondary-link {
+  border: 1px solid var(--garage-border);
+  color: var(--garage-ink);
+}

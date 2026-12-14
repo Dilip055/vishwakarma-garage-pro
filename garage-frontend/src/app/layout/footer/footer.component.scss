@@ -2,17 +2,9 @@
   display: block;
 }
 
-.site-footer {
-  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem);
-  background: var(--garage-paper, #f4f1eb);
-}
-
 .footer-panel {
-  width: min(100%, 90rem);
   margin-inline: auto;
   padding: clamp(1.5rem, 3.2vw, 2.75rem) clamp(1.25rem, 3.2vw, 2.75rem) 1.15rem;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 0.8rem;
   background:
     radial-gradient(ellipse at 5% 0, rgb(176 132 86 / 14%), transparent 28rem),
     linear-gradient(135deg, #1d1e20, #141517 72%);
